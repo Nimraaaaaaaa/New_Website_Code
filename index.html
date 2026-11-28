@@ -16,6 +16,7 @@ a{color:inherit;text-decoration:none}.c{max-width:1080px;margin:0 auto;padding:0
 .dd{position:relative;padding:20px 0}.dd>span{cursor:pointer}
 .menu{position:absolute;top:56px;left:-16px;background:#161616;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;min-width:230px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
 .dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.dd.open .menu{opacity:1;visibility:visible;transform:none}
 .menu a{display:block;padding:11px 14px;border-radius:9px;font-size:14px;color:#fff}.menu a:hover{background:rgba(255,255,255,.07)}
 .menu i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px}
 .pill{background:#fff;color:#000;font-weight:600;font-size:14px;padding:10px 20px;border-radius:999px;transition:.25s;display:inline-block}.pill:hover{transform:translateY(-2px)}
@@ -529,6 +530,142 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 @keyframes scPost{to{transform:translateX(-25%)}}
 #postTrack{animation:scPost 40s linear infinite}
 
+/* Responsive navigation, sizing and touch layouts */
+.nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:#202020;color:#fff;cursor:pointer;flex:0 0 auto}
+.nav-toggle svg{width:20px;height:20px}
+@media(max-width:759px){
+  .hnav{top:8px;width:calc(100% - 24px);max-width:520px;margin:8px auto 0;padding:6px 8px;gap:6px;border-radius:999px;justify-content:space-between;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+  .hnav .l{display:none}
+  .hnav>.lg{display:none}
+  .hnav>.btn{display:inline-flex;order:2;margin-left:auto;background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .hnav>.btn b{background:#fff;color:#111}
+  .nav-toggle{display:inline-flex;order:1;margin-left:0;background:#111;color:#fff;border-color:rgba(255,255,255,.24)}
+  .hnav.open{position:sticky;align-items:center;flex-wrap:wrap;border-radius:20px}
+  .hnav.open .l{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 14px;background:rgba(232,229,222,.99);border:1px solid rgba(11,11,11,.14);border-radius:18px;box-shadow:0 18px 36px rgba(0,0,0,.18)}
+  .hnav .l a,.hnav .l .dd{padding:0;border-bottom:1px solid rgba(11,11,11,.1)}
+  .hnav .l a{display:block;padding:12px 6px;font-size:15px;color:#171717}
+  .hnav .l a:hover{color:#111;background:rgba(11,11,11,.06)}
+  .hnav .l .dd{padding:0}
+  .hnav .dd>span{display:block;padding:12px 6px;color:#171717}
+  .hnav .dd .menu{top:4px;left:8px;right:8px;z-index:2;min-width:0;background:#fff;border-color:rgba(11,11,11,.12)}
+  .hnav .dd .menu a{color:#171717}
+  .hnav .dd .menu a:hover{color:#111;background:rgba(11,11,11,.06)}
+  .hnav .btn{margin-left:0;margin-right:2px;padding:8px 9px 8px 14px;font-size:12px;white-space:nowrap}
+  .hnav .btn b{width:26px;height:26px}
+}
+@media(max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .c{width:100%;padding-left:20px;padding-right:20px}
+  .c,section,header,footer{min-width:0;max-width:100%}
+  section{padding-top:58px!important;padding-bottom:58px!important}
+  .hx2{margin-top:-44px;padding:90px 14px 50px}
+  h1{font-size:clamp(36px,10vw,54px)!important;line-height:1.04!important;letter-spacing:-.04em}
+  h2{font-size:clamp(28px,7.5vw,38px)!important;line-height:1.12}
+  h3{font-size:clamp(19px,5.3vw,24px)}
+  p{overflow-wrap:anywhere}
+  .mono{font-size:10.5px;margin-bottom:15px}
+  .stage{gap:18px;margin-top:32px;padding:20px 0}
+  .pcard{width:min(400px,100%);border-radius:16px}
+  .pill{font-size:14px;padding:12px 18px}
+  .prob{margin-top:24px}
+  .p{gap:8px 18px;padding:22px 0}
+  .ind,.sg,.mg,.bg3,.bfg{margin-top:32px;gap:14px}
+  .about{gap:28px}
+  .about{grid-template-columns:minmax(0,1fr)!important;width:100%;overflow-x:clip}
+  .about>div{width:100%;min-width:0;max-width:100%}
+  .about>div:not(.team){position:static;align-self:auto}
+  .about h2,.about p{width:100%;max-width:100%;overflow-wrap:anywhere}
+  .about h2{font-size:clamp(28px,7.5vw,38px)!important}
+  .about .team{display:block;width:100%;min-width:0}
+  .about .team .pcard{position:sticky;width:min(400px,100%);max-width:100%;margin-left:auto;margin-right:auto}
+  .about .team .pcard.nim{top:110px;z-index:1;margin-top:0;margin-bottom:0}
+  .about .team .pcard.mem{top:110px;z-index:2;margin-top:50vh;margin-bottom:0}
+  .mp-grid{gap:14px}
+  .mp-card{padding:18px 16px;border-radius:18px}
+  .mp-card h3{font-size:18px;margin-top:5px}
+  .mp-line{font-size:12px;line-height:1.4}
+  .mp-price{margin-top:12px;padding:10px 0}
+  .mp-price .amt{font-size:30px}
+  .mp-list{margin-top:10px;gap:4px}
+  .mp-list li{gap:8px;font-size:12px;line-height:1.3}
+  .mp-list li:before{width:16px;height:16px}
+  .mp-cta{margin-top:12px;padding:10px;font-size:13px}
+  .fw{margin-top:30px;padding:22px 14px;border-radius:18px}
+  .ft{gap:18px}
+  .fi{width:44px;height:44px;border-radius:12px}
+  .fi svg{width:20px;height:20px}
+  .fi:after{top:-6px;right:-6px;width:18px;height:18px;font-size:10px}
+  .fn h5{font-size:15px;margin-top:10px}
+  .fn p{font-size:12.5px;line-height:1.45;margin-top:4px;max-width:260px}
+  .sg{margin-top:18px;gap:12px}
+  .sc{padding:14px 12px;border-radius:14px}
+  .sc .no{width:28px;height:28px;font-size:10px;margin-bottom:7px}
+  .sc h3{font-size:16px;line-height:1.15}
+  .sc p{margin-top:6px;font-size:12px;line-height:1.35}
+  .bx3{gap:14px;margin-top:32px}
+  .bx{padding:20px 18px;border-radius:18px}
+  .bx h3{font-size:18px;line-height:1.2;margin-top:4px}
+  .bx>p{font-size:13px;line-height:1.45;margin-top:7px}
+  .bx{transition:opacity .7s,transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s,background .3s}
+  .st.v>.bx:hover,.st.v>.bx:focus-visible{transform:translateY(-6px);border-color:rgba(229,20,45,.55);box-shadow:0 20px 42px -24px rgba(229,20,45,.65)}
+  .st.v>.bx:active{transform:scale(.99)}
+  .bfg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+  .bf{min-width:0;padding:14px 12px;border-radius:14px}
+  .bf small{font-size:10px}
+  .bf h4{font-size:16px;line-height:1.2;margin:8px 0 6px}
+  .bf p{font-size:12px;line-height:1.4}
+  .bf:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+  .ag{padding-top:58px!important;padding-bottom:58px!important}
+  .ag-head{gap:18px}
+  .ag-panel{gap:12px;margin-top:30px}
+  .ag-side{min-width:0;padding:18px 14px;border-radius:16px}
+  .ag-big{margin-top:14px;font-size:clamp(52px,15vw,68px)}
+  .ag-sub{margin-top:8px;margin-bottom:14px;font-size:13px}
+  .ag-side:first-child .ag-sub{margin-bottom:14px}
+  .ag-fine{margin-top:12px;padding-top:14px;font-size:21px}
+  .ag-bars{gap:10px;margin-top:16px}
+  .ag-row{grid-template-columns:54px minmax(0,1fr) 36px;gap:8px;font-size:12px}
+  .ag-row b{text-align:right}
+  .ag-note{margin-top:14px;font-size:12px;line-height:1.5}
+  .sk{transform:none!important;filter:none!important;position:sticky!important;top:84px!important}
+  .stk>#offer1{z-index:1}
+  .stk>#offer2{z-index:2}
+  .stk>#offer3{z-index:3}
+  .sk{padding:20px 18px;gap:16px;border-radius:22px}
+  .sk-top{gap:12px;margin-bottom:14px}
+  .sk-no{width:46px;height:46px;border-radius:13px;font-size:17px}
+  .sk-tg{font-size:10px}
+  .sk h3{font-size:clamp(23px,6vw,27px);line-height:1.08}
+  .sk-l p{margin-top:10px;font-size:14px;line-height:1.5}
+  .sk-tm{margin-top:16px;padding:6px 12px;font-size:10px}
+  .sk-r ul{gap:8px}
+  .sk-r li{padding:11px 12px 11px 46px;font-size:13px;line-height:1.4;border-radius:12px}
+  .sk-r li:before{left:13px;width:21px;height:21px;font-size:11px}
+  .cs-card{padding:22px 18px}
+  .it.post{width:min(300px,82vw);height:clamp(240px,75vw,300px);aspect-ratio:auto;background:#141414}
+  .it.post img{object-fit:contain}
+  .mq,.tk{width:100%;max-width:100%;overflow:hidden}
+  .tr,#postTrack,.tkt{max-width:none}
+  .tr.rv2 .it{height:190px}
+  .tr.rv2 .it img{object-fit:contain!important;background:#fff}
+  .tr .it.tall{width:min(320px,82vw);height:220px}
+  .tr .it.tall img{object-fit:contain!important;background:#141414}
+  .sl{flex-wrap:wrap;gap:6px 12px}
+  #postTrack{animation-duration:40s}
+  footer .c{gap:22px}
+}
+@media(max-width:380px){
+  .c{padding-left:16px;padding-right:16px}
+  .hnav{max-width:calc(100% - 16px);width:calc(100% - 16px)}
+  .lg{width:38px;height:38px}
+  .hnav .btn{font-size:11px;padding-left:10px}
+  .hnav .btn b{width:23px;height:23px}
+  .hx2{padding-left:12px;padding-right:12px}
+  .fc i{width:32px;height:32px}
+  .ag-row{grid-template-columns:52px minmax(0,1fr) 34px;gap:6px;font-size:11px}
+}
+@media(hover:none){.pill:hover{transform:none}}
+
 
 
 </style>
@@ -536,9 +673,9 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 </head>
 <body>
 <!-- ================= HERO ================= -->
-<div class="hnav"><a class="lg" href="/">B</a>
+<div class="hnav"><a class="lg" href="/" aria-label="BotifyHub home">B</a>
 <div class="l"><div class="dd"><span>Offers ▾</span><div class="menu"><a href="#offer1"><i style="background:#E5142D"></i>Profit Clarity System</a><a href="#offer2"><i style="background:#E5142D"></i>Financial Nerve Center</a><a href="#offer3"><i style="background:#E5142D"></i>Operations Retainer</a></div></div><a href="#solution">Solution</a><a href="#pricing">Pricing</a><a href="#proof">Proof</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="https://calendly.com/memonahafeez77/30min">Book a call <b>→</b></a></div>
+<a class="btn" href="https://calendly.com/memonahafeez77/30min">Book a call <b>→</b></a><button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 
 <header class="hx2">
 <div class="trust">Trusted by <span class="fc"><i><img src="ahad.jfif" alt=""></i><i><img src="alii.png" alt=""></i><i><img src="sandeep%20gulati.jfif" alt=""></i><i><img src="TRacy.jpg" alt=""></i><i><img src="hamza%20bhai.png" alt=""></i></span><span class="more">+10 more</span></div>
@@ -554,7 +691,7 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <span class="idx">01 / the problem</span>
 <h2 class="rv">Where service firms quietly <span>lose money.</span></h2>
 <div class="prob">
-<div class="p rv"><span class="n">01</span><h3>Don't know which clients are profitable</h3><p>Revenue looks healthy, but after team costs some clients are barely worth keeping. Nobody has the real number.</p></div>
+<div class="p rv"><span class="n">01</span><h3>You don't know which clients are profitable</h3><p>Revenue looks healthy, but after team costs some clients are barely worth keeping. Nobody has the real number.</p></div>
 <div class="p rv"><span class="n">02</span><h3>Reports are built by hand, every month</h3><p>Hours of copying between sheets, QuickBooks or Xero and invoices, just to see last month's numbers.</p></div>
 <div class="p rv"><span class="n">03</span><h3>Problems show up too late</h3><p>An overdue invoice, a client whose hours spiked, a team member who forgot timesheets. You find out after the damage is done.</p></div>
 <div class="p rv"><span class="n">04</span><h3>Month-end is the first time you see cashflow</h3><p>Decisions get made on gut feel because the real picture only arrives weeks after it matters.</p></div>
@@ -655,7 +792,7 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
     </div>
     </div>
   <div class="cs-vid">
-    <video id="csVideo" src="Hamza%20bhai%20demo%20video.mp4" muted loop playsinline></video>
+    <video id="csVideo" src="hamza%20bhai%20demo%20video.mp4" muted loop playsinline></video>
   </div>
 </div></section>
 <!-- ================= END CLIENT STORY ================= -->
@@ -730,7 +867,7 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <div class="mp-card">
 <div class="mp-step">Step 01</div><h3>Profit Clarity System</h3>
 <p class="mp-line">See real profit per client. Runs on what you already use.</p>
-<div class="mp-price"><span class="amt">$999</span><span class="per">one-time</span></div>
+<div class="mp-price"><span class="amt">$499</span><span class="per">one-time</span></div>
 <ul class="mp-list"><li>Per-client revenue, ranked</li><li>Margin per client</li><li>Outstanding invoices with aging</li><li>Automatic overdue alerts</li><li>Collection efficiency %</li><li>Top / Bottom 10 clients</li><li>Monday 8am founder email</li><li>1 week of support</li></ul>
 <a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Start with clarity</a>
 </div>
@@ -738,7 +875,7 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <div class="mp-card pop"><div class="mp-badge">Most Popular</div>
 <div class="mp-step">Step 02</div><h3>Financial Nerve Center</h3>
 <p class="mp-line">QuickBooks / Xero connected live. Alerts run themselves.</p>
-<div class="mp-price"><span class="amt">$2799</span><span class="per">one-time</span></div>
+<div class="mp-price"><span class="amt">$999</span><span class="per">one-time</span></div>
 <ul class="mp-list"><li>Direct QuickBooks / Xero sync</li><li>Revenue + margin per client, live</li><li>Outstanding with days overdue</li><li>Overdue + low-margin alerts</li><li>Collection efficiency %, weekly</li><li>Top / Bottom 10 ranking</li><li>Time-tracker sync + alerts</li><li>Monday 8am founder email</li><li>4-view live dashboard</li><li>1 month of support</li></ul>
 <a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Go fully automated</a>
 </div>
@@ -746,7 +883,7 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <div class="mp-card">
 <div class="mp-step">Step 03</div><h3>Operations Retainer</h3>
 <p class="mp-line">So it never goes stale.</p>
-<div class="mp-price"><span class="amt">$599</span><span class="per">/ month</span></div>
+<div class="mp-price"><span class="amt">$349</span><span class="per">/ month</span></div>
 <ul class="mp-list"><li>Monthly system health check</li><li>Monthly insights report</li><li>Quarterly cash-flow forecast</li><li>30-min monthly review call</li><li>24hr priority support</li></ul>
 <a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Add maintenance</a>
 </div>
@@ -797,8 +934,6 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <div class="mq">
   <div class="tr">
     <!-- ===== SET 1 (Aapki 6 Images) ===== -->
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;"><img src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
@@ -807,8 +942,6 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
     <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy msg.jpg" alt="Tracy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
 
     <!-- ===== SET 2 (Exact Duplicate) ===== -->
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;"><img src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
     <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
@@ -834,11 +967,34 @@ footer{position:relative;overflow:hidden;text-align:center;padding:60px 24px 70p
 <p class="copy">© <span id="y"></span> BotifyHub. All rights reserved.</p>
 <div class="soc">
 <!-- PUT YOUR REAL LINKS in the three href values below -->
-<a href="https://www.linkedin.com/in/nimra-abdulhaq-370838269/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://www.linkedin.com/company/botifyhub" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
 <a href="https://www.instagram.com/waitwebuildthis" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-<a href="mailto:nimraabdulhaqq@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
 </div></footer>
 <script>
+const mobileNav=document.querySelector('.hnav');
+const mobileNavToggle=document.querySelector('.nav-toggle');
+mobileNavToggle?.addEventListener('click',()=>{
+  const open=mobileNav.classList.toggle('open');
+  mobileNavToggle.setAttribute('aria-expanded',String(open));
+  mobileNavToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+});
+const offersToggle=mobileNav?.querySelector('.dd>span');
+if(offersToggle){
+  offersToggle.setAttribute('tabindex','0');
+  offersToggle.setAttribute('role','button');
+  offersToggle.setAttribute('aria-expanded','false');
+  const toggleOffers=()=>{
+    const open=offersToggle.parentElement.classList.toggle('open');
+    offersToggle.setAttribute('aria-expanded',String(open));
+  };
+  offersToggle.addEventListener('click',toggleOffers);
+  offersToggle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleOffers()}});
+}
+mobileNav?.querySelectorAll('.l a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  mobileNavToggle?.setAttribute('aria-expanded','false');
+  mobileNavToggle?.setAttribute('aria-label','Open navigation');
+}));
 document.getElementById('y').textContent=new Date().getFullYear();
 document.querySelectorAll('.tr[data-n]').forEach(t=>{let h='';for(let i=1;i<=+t.dataset.n;i++)h+=`<div class="it ${t.dataset.h||''}"><small>${t.dataset.k} ${i}</small><p>${t.dataset.t} goes here</p></div>`;t.innerHTML=h+h});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
@@ -847,6 +1003,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 /* ===== Stacking cards effect: previous card scales down + dims ===== */
 const sks=[...document.querySelectorAll('.sk')];
 function stackFx(){
+  if(matchMedia('(max-width: 600px)').matches){sks.forEach(c=>{c.style.transform='';c.style.filter=''});return}
   sks.forEach((c,i)=>{
     const n=sks[i+1]; if(!n){return}
     const h=c.offsetHeight;
