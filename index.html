@@ -1359,6 +1359,43 @@ background:radial-gradient(ellipse at top left,rgba(229,20,45,.13),transparent 6
 #proof .mq,.mq{-webkit-mask-image:none!important;mask-image:none!important}
 </style>
 
+<style id="rw-css">
+.hx2 h1 .hl2{white-space:nowrap}
+.hx2 h1 .mon{display:block}
+.hx2 h1 .rw{display:inline-block;position:relative;vertical-align:bottom;overflow:hidden;height:1.16em;line-height:1.16;transition:width .7s cubic-bezier(.16,1,.3,1);padding:0}
+.hx2 h1 .rw em{position:absolute;left:0;top:0;line-height:1.16;color:var(--red);white-space:nowrap;opacity:0;transform:translateY(70%);filter:blur(6px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1),filter .7s ease}
+.hx2 h1 .rw em.on{opacity:1;transform:none;filter:none}
+.hx2 h1 .rw em.out{transform:translateY(-70%)}
+.hx2 h1 .mon{color:var(--ink)}
+</style>
+<style id="mob-fix">
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:700px){
+.hx2 h1{font-size:clamp(28px,8.4vw,40px)!important;max-width:100%}
+.hx2 h1 .hl1,.hx2 h1 .hl2{display:block}
+.bfx-tabs{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;gap:6px 22px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-4px;margin-right:-4px;padding:0 4px!important}
+.bfx-tabs::-webkit-scrollbar{display:none}
+.bfx-tabs button{flex:0 0 auto;white-space:nowrap}
+.bfx-stage,.bfx-panel,.bfx-s,.bfx-l{max-width:100%;min-width:0}
+.bfx h3{font-size:clamp(22px,6.4vw,28px)!important;overflow-wrap:anywhere}
+.of-tx,.of-vis,.of-tx *{max-width:100%;min-width:0}
+}
+</style>
+<style id="mob-fix2">
+@media(max-width:700px){
+.of4-k{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.of4-k>div{min-width:0;padding:10px 8px!important}
+.of4-k small{font-size:9.5px!important;line-height:1.25}
+.of4-k b{font-size:clamp(14px,4.4vw,18px)!important;white-space:nowrap}
+.of3-h{flex-wrap:wrap}
+.of3-ok{margin-left:0}
+.of-ft{flex-wrap:wrap;gap:10px 18px}
+#proof .sl{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+#proof .it[style*="width:380px"]{width:280px!important}
+#solution h2 span,#solution h2{overflow:visible!important;max-width:100%}
+}
+</style>
+<style id="mob-fix3">@media(max-width:700px){#solution .sx-top h2,#built-for h2,#offers h2,#o2-sec h2{white-space:normal!important;text-wrap:balance}#solution .sx-top h2{font-size:clamp(24px,7vw,32px)!important}}</style>
 </head>
 <body>
 <!-- ================= HERO ================= -->
@@ -1420,7 +1457,7 @@ background:radial-gradient(ellipse at top left,rgba(229,20,45,.13),transparent 6
 <div class="hx-in">
 <div class="trust">Trusted by founders <span class="fc"><i><img src="ahad.jfif" alt=""></i><i><img src="alii.png" alt=""></i><i><img src="sandeep%20gulati.jfif" alt=""></i><i><img src="TRacy.jpg" alt=""></i><i><img src="hamza%20bhai.png" alt=""></i></span><span class="more">+10 more</span></div>
 
-<h1><span class="headline-main">Your $10K+ agency's profit, late invoices and cash flow.</span> <em>Every Monday.</em></h1>
+<h1><span class="headline-main"><span class="hl1">Get your $10K+ agency's</span> <span class="hl2"><span class="rw"><em class="on">profit</em><em>late invoices</em><em>cash-flow</em></span><span style="color:#E5142D">.</span></span> <span class="mon">Every Monday.</span></span></h1>
 <p class="sub">Your clients' numbers come from your QuickBooks, Xero and timesheets, straight to your inbox, so you fix problems before month-end.</p>
 <div class="cta"><a class="cbtn" href="https://calendly.com/memonahafeez77/30min">Get your Monday report <b>→</b></a><a class="lnk" href="#solution">See the 5-day setup</a></div>
 </div>
@@ -2032,5 +2069,12 @@ function done(){a.classList.add('copied');clearTimeout(a._t);a._t=setTimeout(fun
 a.addEventListener('click',function(e){e.preventDefault();
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(done,fb)}else fb();
 function fb(){var t=document.createElement('textarea');t.value=em;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}})})();</script>
+<script>
+(function(){const rw=document.querySelector('.hx2 h1 .rw');if(!rw)return;const w=[...rw.children];let i=0;
+function fit(){const a=rw.querySelector('.on');if(a)rw.style.width=a.getBoundingClientRect().width+1+'px'}
+function go(n){const o=w[i];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),800);i=n;w[i].classList.add('on');fit()}
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);addEventListener('resize',fit);fit();
+setInterval(()=>go((i+1)%w.length),2800)})();
+</script>
 </body>
 </html>
