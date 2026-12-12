@@ -1396,6 +1396,52 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 </style>
 <style id="mob-fix3">@media(max-width:700px){#solution .sx-top h2,#built-for h2,#offers h2,#o2-sec h2{white-space:normal!important;text-wrap:balance}#solution .sx-top h2{font-size:clamp(24px,7vw,32px)!important}}</style>
+
+<style id="v2-fixes">
+/* nav dropdown: compact, same glass style as the nav pill */
+.hnav .menu{top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:0;width:max-content;padding:5px;border-radius:18px;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.hnav .dd:hover .menu,.hnav .dd:focus-within .menu{transform:translate(-50%,0)}
+.hnav .menu a{display:flex;align-items:center;padding:8px 14px;border-radius:13px;font-size:13.5px;line-height:1.3;white-space:nowrap}
+.hnav .menu i{width:6px;height:6px;margin-right:9px;flex:none}
+.hnav .menu a:hover{background:rgba(255,255,255,.08)}
+/* pricing: equal-height cards, founding badge, small note under price */
+.mp-grid{align-items:stretch}
+.mp-badge.fr{background:#E8E5DE;color:#0B0B0B}
+.mp-card.ret{border-color:rgba(232,229,222,.28)}
+.mp-fr{margin-top:10px;font:500 12px var(--mono);color:rgba(255,255,255,.6)}
+/* proof: pause rows on tap (mobile) */
+#proof .mq.held .tr{animation-play-state:paused!important}
+@media(max-width:700px){
+  section{padding:68px 0}
+  .c{padding:0 18px}
+  /* proof cards fit a phone screen */
+  .it.post{width:250px!important;height:312px!important}
+  .it.tall{width:280px!important;height:180px!important}
+  #proof .it[style*="width:380px"]{width:260px!important;height:183px!important}
+  #proof .mq:hover .it{opacity:1;filter:none}
+  /* pricing */
+  .mp-grid{max-width:100%!important;gap:14px}
+  .mp-card{padding:24px 18px}
+  .mp-price .amt{font-size:32px}
+  /* offers */
+  .of3{padding:16px;min-height:0}
+  .of3-r{font-size:13px;gap:10px}
+  .of3-r em{font-size:10.5px;white-space:nowrap}
+  .of3-tl div{gap:4px}
+  #offers{padding:60px 0 52px}
+  .of3-ft{flex-wrap:wrap;gap:6px 16px}
+  /* builds */
+  #built-by{padding:56px 0 48px}
+  .tw-res2{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .tw-res2 p{font-size:14.5px}
+  /* faq */
+  summary{font-size:16.5px;gap:14px}
+  details{padding:18px 0}
+  /* footer */
+  .bigname{font-size:clamp(44px,15vw,80px)!important}
+}
+@media(max-width:380px){.hx2 h1{font-size:27px!important}.of3-r em{display:none}}
+</style>
 </head>
 <body>
 <!-- ================= HERO ================= -->
@@ -1407,7 +1453,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </g>
 </svg>
 </a>
-<div class="l"><a href="#about">About</a><div class="dd"><span>Offers ▾</span><div class="menu"><a href="#offer1"><i style="background:#E5142D"></i>Profit Clarity System</a><a href="#offer2"><i style="background:#E5142D"></i>Financial Nerve Center</a><a href="#offer3"><i style="background:#E5142D"></i>Operations Retainer</a></div></div><a href="#solution">Solution</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#proof">Proof</a></div>
+<div class="l"><a href="#about">About</a><div class="dd"><span>Offers ▾</span><div class="menu"><a href="#offer1"><i style="background:#E5142D"></i>Profit Clarity System</a><a href="#offer2"><i style="background:#E5142D"></i>Financial Nerve Center</a><a href="#offer3"><i style="background:#E5142D"></i>Ops Systems Retainer</a></div></div><a href="#solution">Solution</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#proof">Proof</a></div>
 <a class="btn" href="https://calendly.com/memonahafeez77/30min">Book a call <b>→</b></a></div>
 
 <header class="hx2">
@@ -1606,9 +1652,9 @@ html,body{overflow-x:hidden;max-width:100%}
 </div></div></div><div class="sx-txt"><i>WHY IT NEEDS YOU</i><h4>The numbers come from your tools. The rules come from you.</h4><p>That's why we ask three things on a 15 minute call.</p></div></article>
     <div class="sx-col">
       <div class="sx-colh"><span class="sx-pill">What it's worth</span><h3>Time back. <em>Money back.</em></h3></div>
-      <div class="sx-tb"><div class="sx-tbn"><i>TIME</i><span>every month</span></div><div class="sx-cnt" data-pre="" data-to="8" data-suf=" hrs">0 hrs</div><p>No more building the report by hand or chasing late invoices.</p></div>
-      <div class="sx-tb"><div class="sx-tbn"><i>MONEY</i><span>Client E</span></div><div class="sx-cnt" data-pre="$" data-to="4200" data-suf="">$0</div><p>Caught in week 1, not week 4.</p></div>
-      <div class="sx-tb"><div class="sx-tbn"><i>MONEY</i><span>extra hours</span></div><div class="sx-cnt" data-pre="$" data-to="2040" data-suf="">$0</div><p>24 hours billed at $85 that used to go free.</p></div>
+      <div class="sx-tb"><div class="sx-tbn"><i>TIME</i><span>every month</span></div><div class="sx-cnt" data-pre="" data-to="8" data-suf=" hrs">8 hrs</div><p>No more building the report by hand or chasing late invoices.</p></div>
+      <div class="sx-tb"><div class="sx-tbn"><i>MONEY</i><span>Client E</span></div><div class="sx-cnt" data-pre="$" data-to="4200" data-suf="">$4,200</div><p>Caught in week 1, not week 4.</p></div>
+      <div class="sx-tb"><div class="sx-tbn"><i>MONEY</i><span>extra hours</span></div><div class="sx-cnt" data-pre="$" data-to="2040" data-suf="">$2,040</div><p>24 hours billed at $85 that used to go free.</p></div>
       <p class="sx-fine">Illustrative, from the Client E example. Together: about $6,240 a month.</p>
     </div>
   </div>
@@ -1649,7 +1695,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <div class="of4-k"><div class="of-up" style="--i:2"><small>Overdue, 9 invoices</small><b>$24,400</b></div><div class="of-up" style="--i:3"><small>Below target margin</small><b>7 clients</b></div><div class="of-up" style="--i:4"><small>Missing timesheets</small><b class="r">37</b></div></div>
 <div class="of3-l"><div class="of3-r of-up" style="--i:5"><i class="al">!</i><span>Invoice #1042 is now 14 days late</span><em>just now</em></div><div class="of3-r of-up" style="--i:6"><i class="al">!</i><span>Ivy Boutique margin fell to -22.5%</span><em>1h ago</em></div><div class="of3-r of-up" style="--i:7"><i class="al">!</i><span>3 timesheets still missing</span><em>today</em></div></div>
 <div class="of3-ft of-up" style="--i:8"><span>Sample data</span><span class="r">Alerts also reach your inbox</span></div></div></div></div>
-<div class="of-row" id="offer3"><div class="of-tx"><span class="of-tg of-up" style="--i:0"><b>03</b>Keep it running</span><h3 class="of-up" style="--i:1">Operations Retainer</h3><p class="of-ld of-up" style="--i:2">We look after it every month, so it keeps telling you what to do next.</p><p class="of-p of-up" style="--i:3">Once a month we check that every workflow still runs and send you a one-page report in plain English, with what to do. Each quarter you get a cash flow forecast. If something breaks, we reply within 24 hours.</p><ul class="of-ck"><li class="of-up" style="--i:3"><i></i>Monthly check that every workflow runs</li><li class="of-up" style="--i:4"><i></i>One-page plain-English report</li><li class="of-up" style="--i:5"><i></i>Quarterly cash flow forecast</li><li class="of-up" style="--i:6"><i></i>30-minute monthly call</li></ul><div class="of-ft of-up" style="--i:8"><span>Add it to either system</span><a href="#pricing">See pricing →</a></div></div><div class="of-vis"><div class="of3"><div class="of3-h of-up" style="--i:1"><span class="of3-b">B</span><div><b>Monthly check · December</b><small>We check every workflow for you</small></div><span class="of3-ok"><i></i>All good</span></div><div class="of3-l"><div class="of3-r of-up" style="--i:2"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>QuickBooks sync</span><em>Running</em></div><div class="of3-r of-up" style="--i:3"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Xero sync</span><em>Running</em></div><div class="of3-r of-up" style="--i:4"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Timesheets pull</span><em>Running</em></div><div class="of3-r of-up" style="--i:5"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Monday email</span><em>Sent 8:00 AM</em></div></div><div class="of3-tl of-up" style="--i:6"><p>Checked every month. Forecast every quarter.</p><div><u class=""><b></b><small>J</small></u><u class=""><b></b><small>F</small></u><u class="q"><b></b><small>M</small></u><u class=""><b></b><small>A</small></u><u class=""><b></b><small>M</small></u><u class="q"><b></b><small>J</small></u><u class=""><b></b><small>J</small></u><u class=""><b></b><small>A</small></u><u class="q"><b></b><small>S</small></u><u class=""><b></b><small>O</small></u><u class=""><b></b><small>N</small></u><u class="q now"><b></b><small>D</small></u></div></div><div class="of3-ft of-up" style="--i:7"><span>One-page report sent</span><span class="r">Reply within 24h</span></div></div></div></div></div>
+<div class="of-row" id="offer3"><div class="of-tx"><span class="of-tg of-up" style="--i:0"><b>03</b>Run your backend</span><h3 class="of-up" style="--i:1">Ops Systems Retainer</h3><p class="of-ld of-up" style="--i:2">One engineer who owns your agency's whole backend, every month.</p><p class="of-p of-up" style="--i:3">Most agencies hire five freelancers for five tools, and nobody owns how they fit together. We do. Month 1 is an audit and we fix the biggest leak. Every month after, one new build or fix, monitoring, and a plain-English report.</p><ul class="of-ck"><li class="of-up" style="--i:3"><i></i>One new build or fix every month</li><li class="of-up" style="--i:4"><i></i>Leads, onboarding, client reports, finance, internal AI</li><li class="of-up" style="--i:5"><i></i>Monitoring, fixes and 24h priority support</li><li class="of-up" style="--i:6"><i></i>Plain-English monthly report</li></ul><div class="of-ft of-up" style="--i:8"><span>Starts after either system, or on its own</span><a href="#pricing">See pricing →</a></div></div><div class="of-vis"><div class="of3"><div class="of3-h of-up" style="--i:1"><span class="of3-b">B</span><div><b>Your backend · December</b><small>Everything we own for you this month</small></div><span class="of3-ok"><i></i>All running</span></div><div class="of3-l"><div class="of3-r of-up" style="--i:2"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Lead follow-ups</span><em>Running</em></div><div class="of3-r of-up" style="--i:3"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Client onboarding</span><em>Running</em></div><div class="of3-r of-up" style="--i:4"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Weekly client reports</span><em>Sent Fri 5 PM</em></div><div class="of3-r of-up" style="--i:5"><i class="al">+</i><span>New build: SOP assistant</span><em>In progress</em></div></div><div class="of3-ft of-up" style="--i:6"><span>Sample data</span><span class="r">One new build every month</span></div></div></div></div>
 <div class="of-cta"><a class="of-btn" href="https://calendly.com/memonahafeez77/30min">Get your Monday report <b>→</b></a><a class="of-lk" href="#pricing">See pricing</a></div>
 <script>(function(){var rs=[].slice.call(document.querySelectorAll('#offers .of-row'));if(!('IntersectionObserver' in window)){rs.forEach(function(r){r.classList.add('in')});return}var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.28});rs.forEach(function(r){io.observe(r)})})();</script>
 </div></section>
@@ -1675,9 +1721,9 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
   </div>
 </div></section>
 <section id="built-by"><div class="c">
-<h2>Why founders trust <span class="bb-w"><em class=on>our comment writer</em><em>our dashboards</em><em>our APIs</em><em>our lead tools</em><em>our chatbots</em><em>our voice agents</em></span></h2>
+<h2>Why founders trust <span class="bb-w"><em class=on>our lead tools</em><em>our voice agents</em><em>our chatbots</em><em>our comment writer</em><em>our dashboards</em><em>our APIs</em></span></h2>
 <p class="bb-sub">Real systems we built. Running today.</p>
-<div class="tw-grid"><div class="tw-stage"><div class="tw-bar"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span id="twName" style="display:none"></span><b class="tw-live">live</b></div><div class="pjx-wrap"><div class="pjx-list"><button type="button" class="pjx on" data-res="Writes LinkedIn comments in your own voice, fine-tuned so they do not sound like AI." data-tag="Our own build"><span class="pjx-t"><b>LinkedIn comment generator</b></span><u></u></button><button type="button" class="pjx" data-res="Ask a question, get an answer from 54,966 patient records." data-tag="Our own build"><span class="pjx-t"><b>Healthcare data assistant</b></span><u></u></button><button type="button" class="pjx" data-res="Live API with documented endpoints, ready to plug into a billing system." data-tag="Our own build"><span class="pjx-t"><b>Medical billing chatbot API</b></span><u></u></button><button type="button" class="pjx" data-res="Finds leads and drops them into a sheet. No manual searching." data-tag="Our own build"><span class="pjx-t"><b>LinkedIn lead finder</b></span><u></u></button><button type="button" class="pjx" data-res="Answers guests from your own FAQ, so your team stops repeating itself." data-tag="Our own build"><span class="pjx-t"><b>Chatbot that knows your docs</b></span><u></u></button><button type="button" class="pjx" data-res="Talks to callers like a person and logs every transcript." data-tag="Our own build"><span class="pjx-t"><b>AI voice agent</b></span><u></u></button></div></div><div class="tw-vid"><img class="shot on" src="proj/cg_chat.jpg" alt=""><img class="shot" src="proj/mb_app.jpg" alt=""><img class="shot" src="proj/mb_api.jpg" alt=""><video class="" muted loop playsinline preload="none" poster="vid/linkedin_leads.jpg" data-src="vid/linkedin_leads.mp4"></video><video class="" muted loop playsinline preload="none" poster="vid/rag_chatbot.jpg" data-src="vid/rag_chatbot.mp4"></video><video class="" muted loop playsinline preload="none" poster="vid/voice_agent.jpg" data-src="vid/voice_agent.mp4"></video></div><div class="tw-res2"><span class="tw-tag" id="twTag">Our own build</span><p id="twRes">Writes LinkedIn comments in your own voice, fine-tuned so they do not sound like AI.</p></div></div></div>
+<div class="tw-grid"><div class="tw-stage"><div class="tw-bar"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span id="twName" style="display:none"></span><b class="tw-live">live</b></div><div class="pjx-wrap"><div class="pjx-list"><button type="button" class="pjx on" data-res="Finds leads and drops them into a sheet. No manual searching." data-tag="Our own build"><span class="pjx-t"><b>LinkedIn lead finder</b></span><u></u></button><button type="button" class="pjx" data-res="Talks to callers like a person and logs every transcript." data-tag="Our own build"><span class="pjx-t"><b>AI voice agent</b></span><u></u></button><button type="button" class="pjx" data-res="Answers guests from your own FAQ, so your team stops repeating itself." data-tag="Our own build"><span class="pjx-t"><b>Chatbot that knows your docs</b></span><u></u></button><button type="button" class="pjx" data-res="Writes LinkedIn comments in your own voice, fine-tuned so they do not sound like AI." data-tag="Our own build"><span class="pjx-t"><b>LinkedIn comment generator</b></span><u></u></button><button type="button" class="pjx" data-res="Ask a question, get an answer from 54,966 patient records." data-tag="Our own build"><span class="pjx-t"><b>Healthcare data assistant</b></span><u></u></button><button type="button" class="pjx" data-res="Live API with documented endpoints, ready to plug into a billing system." data-tag="Our own build"><span class="pjx-t"><b>Medical billing chatbot API</b></span><u></u></button></div></div><div class="tw-vid"><video class="on" muted loop playsinline preload="none" poster="vid/linkedin_leads.jpg" data-src="vid/linkedin_leads.mp4"></video><video class="" muted loop playsinline preload="none" poster="vid/voice_agent.jpg" data-src="vid/voice_agent.mp4"></video><video class="" muted loop playsinline preload="none" poster="vid/rag_chatbot.jpg" data-src="vid/rag_chatbot.mp4"></video><img loading="lazy" decoding="async" class="shot" src="proj/cg_chat.jpg" alt=""><img loading="lazy" decoding="async" class="shot" src="proj/mb_app.jpg" alt=""><img loading="lazy" decoding="async" class="shot" src="proj/mb_api.jpg" alt=""></div><div class="tw-res2"><span class="tw-tag" id="twTag">Our own build</span><p id="twRes">Finds leads and drops them into a sheet. No manual searching.</p></div></div></div>
 </div></section>
 <section class="light" id="about" style="border-top:1px solid rgba(11,11,11,.12)"><div class="c about">
 <div class="team rv">
@@ -1687,7 +1733,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <div class="rv ab-head"><span class="idx">Who's behind this</span><h2>Two people, one system, <span>built in public.</span></h2><p>We build the system. You read one email every Monday. Everything we make, we show on LinkedIn while we build it.</p></div>
 </div></section>
 <section id="pricing"><div class="c">
-<div class="sh"><div class="tag">Pricing</div><h2>Pick your system.</h2><p class="lede">Most founders move through all three.</p></div>
+<div class="sh"><div class="tag">Pricing</div><h2>Pick your system.</h2><p class="lede">Start with clear numbers. Then let us run the rest of your backend.</p></div>
 <div class="mp-grid">
 
 <div class="mp-card">
@@ -1706,16 +1752,17 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Go fully automated</a>
 </div>
 
-<div class="mp-card">
-<div class="mp-step">Step 03</div><h3>Operations Retainer</h3>
-<p class="mp-line">So it never goes stale.</p>
-<div class="mp-price"><span class="amt">$599</span><span class="per">/ month</span></div>
-<ul class="mp-list"><li>Monthly system health check</li><li>Monthly insights report</li><li>Quarterly cash-flow forecast</li><li>30-min monthly review call</li><li>24hr priority support</li></ul>
-<a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Add maintenance</a>
+<div class="mp-card ret"><div class="mp-badge fr">Founding rate</div>
+<div class="mp-step">Step 03</div><h3>Ops Systems Retainer</h3>
+<p class="mp-line">One engineer who owns your agency's backend.</p>
+<div class="mp-price"><span class="amt">$1,500</span><span class="per">/ month</span></div>
+<p class="mp-fr">First 3 agencies. Then $2,500/month.</p>
+<ul class="mp-list"><li>Monthly health check + 24hr priority support</li><li>One new build or fix every month</li><li>Leads, onboarding, client reports, finance alerts, internal AI</li><li>Up to 20 engineering hours a month</li><li>Plain-English monthly report</li><li>30-min monthly review call</li></ul>
+<a class="mp-cta" href="https://calendly.com/memonahafeez77/30min">Hand us the backend</a>
 </div>
 
 </div>
-<p class="mp-note">Fixed price. Written scope signed before we start. No surprises.</p>
+<p class="mp-note">Fixed price. Written scope signed before we start. Retainer: 3-month minimum, then 30 days' notice. No surprises.</p>
 </div></section>
 <!-- ================= END CLIENT STORY ================= -->
 
@@ -1733,34 +1780,34 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <h2 class="rv">In their <span>own words.</span></h2>
 <div class="sl"><b>Our LinkedIn posts</b><span>what we share every week</span></div></div>
 <div class="mq"><div class="tr" id="postTrack">
-  <a class="it post" data-post="m1"><img src="memona%20linkedin%20post%201.png" alt="Memona LinkedIn post 1"></a>
-  <a class="it post" data-post="n1"><img src="nimra%20linkedin%20post%201.png" alt="Nimra LinkedIn post 1"></a>
-  <a class="it post" data-post="m2"><img src="memona%20linkedin%20post%202.png" alt="Memona LinkedIn post 2"></a>
-  <a class="it post" data-post="n2"><img src="nimra%20linkedin%20post%202.png" alt="Nimra LinkedIn post 2"></a>
-  <a class="it post" data-post="n3"><img src="nimra%20linkedin%20post%203.png" alt="Nimra LinkedIn post 3"></a>
-  <a class="it post" data-post="m3"><img src="memona%20linkedin%20post%203.png" alt="Memona LinkedIn post 3"></a>
+  <a class="it post" data-post="m1"><img loading="lazy" decoding="async" src="memona%20linkedin%20post%201.png" alt="Memona LinkedIn post 1"></a>
+  <a class="it post" data-post="n1"><img loading="lazy" decoding="async" src="nimra%20linkedin%20post%201.png" alt="Nimra LinkedIn post 1"></a>
+  <a class="it post" data-post="m2"><img loading="lazy" decoding="async" src="memona%20linkedin%20post%202.png" alt="Memona LinkedIn post 2"></a>
+  <a class="it post" data-post="n2"><img loading="lazy" decoding="async" src="nimra%20linkedin%20post%202.png" alt="Nimra LinkedIn post 2"></a>
+  <a class="it post" data-post="n3"><img loading="lazy" decoding="async" src="nimra%20linkedin%20post%203.png" alt="Nimra LinkedIn post 3"></a>
+  <a class="it post" data-post="m3"><img loading="lazy" decoding="async" src="memona%20linkedin%20post%203.png" alt="Memona LinkedIn post 3"></a>
 </div></div>
 <!-- ================= 1. KIND WORDS (UPAR) ================= -->
 <div class="c"><div class="sl"><b>Testimonials</b><span>what clients say after working with us</span></div></div>
 <div class="mq">
   <div class="tr rv2">
     <!-- Set 1 (Saari 7 Images Ab 380px Wide Hain) -->
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Ahad Testimonial.png" alt="Ahad Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Ali Testimonial.png" alt="Ali Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Nauman Testimonial.png" alt="Nauman Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Jahanzeb Testimonial.png" alt="Jahanzeb Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Hamza Testimonial.png" alt="Hamza Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Sandeep Testimonial.png" alt="Sandeep Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Tracy Testimonial.png" alt="Tracy Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Ahad Testimonial.png" alt="Ahad Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Ali Testimonial.png" alt="Ali Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Nauman Testimonial.png" alt="Nauman Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Jahanzeb Testimonial.png" alt="Jahanzeb Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Hamza Testimonial.png" alt="Hamza Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Sandeep Testimonial.png" alt="Sandeep Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Tracy Testimonial.png" alt="Tracy Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
 
     <!-- Set 2: Duplicate (Saari 7 Images 380px Wide) -->
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Ahad Testimonial.png" alt="Ahad Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Ali Testimonial.png" alt="Ali Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Nauman Testimonial.png" alt="Nauman Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Jahanzeb Testimonial.png" alt="Jahanzeb Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Hamza Testimonial.png" alt="Hamza Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Sandeep Testimonial.png" alt="Sandeep Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img src="Tracy Testimonial.png" alt="Tracy Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Ahad Testimonial.png" alt="Ahad Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Ali Testimonial.png" alt="Ali Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Nauman Testimonial.png" alt="Nauman Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Jahanzeb Testimonial.png" alt="Jahanzeb Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Hamza Testimonial.png" alt="Hamza Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Sandeep Testimonial.png" alt="Sandeep Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it" style="padding:0;overflow:hidden;width:380px;"><img loading="lazy" decoding="async" src="Tracy Testimonial.png" alt="Tracy Testimonial" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
   </div>
 </div>
 
@@ -1770,24 +1817,24 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <div class="mq">
   <div class="tr">
     <!-- ===== SET 1 (Aapki 6 Images) ===== -->
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="ishan email.jpg" alt="ishan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Yousaf.jpg" alt="Yousaf" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy msg.jpg" alt="Tracy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img loading="lazy" decoding="async" src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img loading="lazy" decoding="async" src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="ishan email.jpg" alt="ishan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Yousaf.jpg" alt="Yousaf" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Tracy msg.jpg" alt="Tracy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
 
     <!-- ===== SET 2 (Exact Duplicate) ===== -->
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Yousaf.jpg" alt="Yousaf" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="ishan email.jpg" alt="ishan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-    <div class="it tall" style="padding:0;overflow:hidden;"><img src="Tracy msg.jpg" alt="Tracy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Tracy payment.png" alt="Tracy Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="sandeep new.jpg" alt="Sandeep Payment" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img loading="lazy" decoding="async" src="Shahzaib.png" alt="Shahzaib" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Hassan.png" alt="Hassan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;background:#141414;"><img loading="lazy" decoding="async" src="Nabeel.png" alt="Nabeel" style="width:100%;height:100%;object-fit:cover;object-position:left center;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Yousaf.jpg" alt="Yousaf" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="ishan email.jpg" alt="ishan" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="it tall" style="padding:0;overflow:hidden;"><img loading="lazy" decoding="async" src="Tracy msg.jpg" alt="Tracy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
   </div>
 </div>
 </section>
@@ -1799,7 +1846,9 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if
 <details><summary>Do I need new software?</summary><p>No. The Profit Clarity System runs on the Google Sheet or Excel file you already use. Offer 2 connects to your existing QuickBooks or Xero.</p></details>
 <details><summary>Is it safe to connect my accounting software?</summary><p>Yes. We use read-only access, so nothing in your system can be modified or deleted. We show you exactly which permissions we request before we start.</p></details>
 <details><summary>What if we don't track hours?</summary><p>Profit per client needs hours logged against clients. We cover this on the discovery call and help you set up simple tracking first if needed.</p></details>
-<details><summary>What happens after delivery?</summary><p>Each system includes a support period for fixes. After that, the Operations Retainer keeps everything running and gives you a plain-English insights report every month.</p></details>
+<details><summary>What does the retainer cover that the one-time systems don't?</summary><p>The one-time systems fix your finance visibility. The retainer covers your whole agency backend: lead follow-ups, client onboarding, client reports, finance alerts and internal AI, with one new build or fix every month.</p></details>
+<details><summary>What if we need more than 20 hours in a month?</summary><p>We tell you before we go over. You decide: wait until next month, or add extra hours at an agreed rate.</p></details>
+<details><summary>What happens after delivery?</summary><p>Each system includes a support period for fixes. After that, the Ops Systems Retainer keeps everything running, adds one new build every month and sends you a plain-English report.</p></details>
 </div></section>
 
 
@@ -1993,7 +2042,7 @@ if (postTrack) {
     (function f(t){const p=Math.min((t-t0)/1300,1),e=1-Math.pow(1-p,3);
       cn.forEach(x=>{x.textContent=x.dataset.pre+Math.round(+x.dataset.to*e).toLocaleString()+x.dataset.suf});
       if(p<1)requestAnimationFrame(f)})(t0)}
-  run();setInterval(run,6000);
+  if(cn.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.5}).observe(cn[0])}
 })();
 </script>
 
@@ -2075,6 +2124,9 @@ function fit(){const a=rw.querySelector('.on');if(a)rw.style.width=a.getBounding
 function go(n){const o=w[i];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),800);i=n;w[i].classList.add('on');fit()}
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);addEventListener('resize',fit);fit();
 setInterval(()=>go((i+1)%w.length),2800)})();
+</script>
+<script>
+document.querySelectorAll('#proof .mq').forEach(function(m){m.addEventListener('touchstart',function(){m.classList.toggle('held')},{passive:true})});
 </script>
 </body>
 </html>
